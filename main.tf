@@ -22,6 +22,15 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
   }
 }
 
+resource "aws_s3_bucket_versioning" "this" {
+  count  = (var.origin_type == "s3" && var.create_s3_bucket && var.s3_bucket_versioning == "Enabled") ? 1 : 0
+  bucket = aws_s3_bucket.this[0].id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
 # Fetch existing bucket details if we aren't creating one
 # main.tf inside the module
 data "aws_s3_bucket" "existing" {

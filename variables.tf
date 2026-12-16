@@ -4,6 +4,11 @@ variable "s3_bucket_name" {
   default     = "" # Default to empty if not provided
 }
 
+variable "s3_bucket_versioning" {
+  type        = string
+  default     = "Disabled"
+}
+
 variable "cloudfront_function_arns" {
   description = "List of CloudFront Function ARNs to associate"
   type        = list(string)
